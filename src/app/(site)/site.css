@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 · genre: editorial · theme: custom · brand: NOIR Fresh Juices (supplied palette and label, 2026-12-28) · job: order on WhatsApp · idea: "every bottle stands on one shelf, and each one can be added to the order right where it stands" · vibe: "calm, exact, natural, grown-up" · paper #f5f1e6 · accent #193e2d · faces: Marcellus / Alegreya Sans · hero: tagline over the full line-up · nav: wordmark, four links, order · footer: one message, two phone numbers · posture: restrained */
+/* Hallmark v2.0.0 · genre: editorial · theme: custom · brand: NOIR Fresh Juices (supplied palette and label, 2026-12-28) · job: order on WhatsApp · idea: "every bottle stands on one shelf, and each one can be added to the order right where it stands" · vibe: "calm, exact, natural, grown-up" · paper #f5f1e6 · accent #193e2d · faces: Gilda Display / Hanken Grotesk · hero: tagline over the full line-up · nav: wordmark, four links, order · footer: one message, two phone numbers · posture: restrained */
 
 /* The palette, as supplied: cream for the page, forest for buttons and headings, gold for fine accents, black for text. */
 :root {
@@ -17,8 +17,8 @@
   --line-on-dark: color-mix(in oklab, var(--cream) 44%, transparent);
   --ring: var(--forest);
 
-  --font-display: var(--face-display), "Optima", serif;
-  --font-text: var(--face-text), "Gill Sans", sans-serif;
+  --font-display: var(--face-display), "Didot", serif;
+  --font-text: var(--face-text), "Helvetica Neue", sans-serif;
 
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
@@ -27,17 +27,16 @@
   --space-lg: 1.5rem;
   --space-xl: 2.5rem;
   --space-2xl: 4rem;
-  --space-3xl: clamp(4.5rem, 9vw, 8rem);
+  --space-3xl: clamp(5rem, 9.5vw, 9rem);
 
-  --text-sm: 1rem;
-  --text-md: 1.1875rem;
-  --text-lg: 1.375rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
   --text-title: 1.625rem;
-  --text-section: clamp(2.25rem, 3.9vw, 3.5rem);
-  --text-hero: clamp(3.25rem, 5.6vw, 5.75rem);
+  --text-section: clamp(2.5rem, 4.3vw, 4rem);
+  --text-hero: clamp(3.25rem, 6vw, 6rem);
 
-  --radius: 0.375rem;
-  --radius-lg: 0.625rem;
+  --radius: 0.125rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --column: clamp(2.5rem, 7vw, 7rem);
   --container: 84rem;
@@ -50,7 +49,7 @@ html { background: var(--cream); scroll-padding-top: calc(var(--nav-height) + va
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   position: relative; margin: 0; overflow-x: clip;
-  color: var(--black); font: 400 var(--text-md) / 1.55 var(--font-text);
+  color: var(--black); font: 400 var(--text-md) / 1.6 var(--font-text);
   font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased;
 }
 /* a trace of paper texture, on the cream only */
@@ -61,7 +60,7 @@ fieldset { border: 0; min-width: 0; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; color: var(--forest); text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-h2 { font-size: var(--text-section); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: var(--text-section); line-height: 1.08; letter-spacing: -0.02em; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
@@ -109,15 +108,22 @@ button { cursor: pointer; }
 .stepper svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .stepper output { text-align: center; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; }
 
-.field { display: grid; gap: var(--space-xs); align-content: start; }
-.field > span, legend { font-weight: 500; padding: 0; }
+.field { display: grid; gap: var(--space-2xs); align-content: start; }
+.field > span, legend { font-size: var(--text-sm); font-weight: 500; padding: 0; }
 legend { margin-bottom: var(--space-xs); }
+/* written on a line, not in a box */
 .field input, .field textarea, .field select {
-  width: 100%; min-height: 3.25rem; padding: var(--space-xs) var(--space-md);
-  border: 1px solid var(--line-firm); border-radius: var(--radius); background: var(--cream-lift);
+  width: 100%; min-height: 3rem; padding: var(--space-xs) 0;
+  border: 0; border-bottom: 1px solid var(--line-firm); border-radius: 0; background: transparent;
   transition: border-color 0.2s var(--ease);
 }
 .field textarea { resize: vertical; line-height: 1.5; }
+/* the line itself thickens; the clear outline still shows in high-contrast modes */
+.field :is(input, textarea, select):focus-visible { outline: 2px solid transparent; border-radius: 0; border-color: var(--ring); box-shadow: 0 2px 0 var(--ring); }
+.field select {
+  appearance: none; padding-right: var(--space-lg); cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23193e2d' stroke-width='1.25'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") right center / 1rem no-repeat;
+}
 .field input:hover, .field textarea:hover, .field select:hover { border-color: var(--forest); }
 .field small { font-size: var(--text-sm); color: var(--ink-soft); }
 
@@ -138,9 +144,9 @@ legend { margin-bottom: var(--space-xs); }
 }
 .nav-logo { justify-self: start; display: block; width: 5.75rem; }
 .nav nav { display: flex; gap: var(--space-xl); }
-.nav nav a { padding-block: var(--space-sm); text-decoration: none; }
+.nav nav a { padding-block: var(--space-sm); font-size: 1rem; text-decoration: none; }
 .nav nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
-.nav-order { justify-self: end; min-height: 2.75rem; padding-inline: var(--space-lg); }
+.nav-order { justify-self: end; min-height: 2.75rem; padding-inline: var(--space-lg); font-size: 1rem; }
 .nav-toggle { display: none; }
 
 /* Opening: the tagline, then straight to the bottles */
@@ -168,10 +174,14 @@ legend { margin-bottom: var(--space-xs); }
 /* text starts where the bottle's side does */
 .shelf-copy > * { margin-inline: 8.7%; }
 .shelf h3 { font-size: clamp(1.125rem, var(--tile) * 0.0715, 1.625rem); line-height: 1.2; margin-top: var(--space-md); align-self: end; }
-.shelf p { margin-top: var(--space-xs); font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
-.shelf .size { display: flex; justify-content: space-between; align-items: baseline; align-self: end; margin-top: var(--space-md); color: var(--ink-soft); }
-.size strong { color: var(--black); font-weight: 700; }
-.shelf-action { display: grid; margin-top: var(--space-sm); }
+.shelf p { margin-top: var(--space-xs); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.shelf .size { display: flex; justify-content: space-between; align-items: baseline; align-self: end; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--line); color: var(--ink-soft); }
+.size strong { color: var(--black); font-weight: 600; }
+.shelf-action { display: grid; margin-top: var(--space-md); }
+/* five solid blocks in a row would shout over the bottles: these fill in when pointed at */
+.shelf .button { background: transparent; color: var(--forest); }
+.shelf .button:hover { background: var(--forest); color: var(--cream); }
+.shelf .button:active { background: var(--forest-deep); color: var(--cream); }
 
 /* Order */
 .order { padding-block: var(--space-3xl); background: var(--cream-lift); border-block: 1px solid var(--line); }
@@ -179,8 +189,10 @@ legend { margin-bottom: var(--space-xs); }
 .order-details { display: grid; gap: var(--space-lg); }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-md); }
 .wide { grid-column: 1 / -1; }
-.order .field :is(input, textarea) { background: var(--cream-lift); }
-.receipt { position: sticky; top: calc(var(--nav-height) + var(--space-lg)); display: grid; gap: var(--space-md); padding: var(--space-xl); border: 1px solid var(--gold); border-radius: var(--radius-lg); background: var(--cream); }
+.receipt { position: sticky; top: calc(var(--nav-height) + var(--space-lg)); display: grid; gap: var(--space-md); padding: var(--space-xl); border: 1px solid var(--gold); border-radius: var(--radius); background: var(--cream); }
+/* a second gold line inside the first, like the frame on the bottle label */
+.receipt::before { content: ""; position: absolute; inset: var(--space-xs); border: 1px solid var(--line); border-radius: var(--radius); pointer-events: none; }
+.receipt > * { position: relative; }
 .receipt li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: center; padding-block: var(--space-md); border-bottom: 1px solid var(--line); }
 .receipt li:first-child { padding-top: 0; }
 .receipt li img { grid-row: 1 / 3; width: 4rem; height: 5rem; object-fit: cover; object-position: 50% 40%; border-radius: var(--radius); }
@@ -189,7 +201,7 @@ legend { margin-bottom: var(--space-xs); }
 .receipt li p { grid-column: 2; align-self: start; color: var(--ink-soft); }
 .receipt li .stepper { grid-column: 3; grid-row: 1 / 3; grid-template-columns: 2.75rem 2rem 2.75rem; min-height: 2.875rem; }
 .receipt .total { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-lg); }
-.receipt .total strong { font-weight: 700; }
+.receipt .total strong { font-weight: 600; }
 .receipt > .text-button { justify-self: center; }
 .receipt-empty { display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--space-md); min-height: 20rem;
   --hairline-plate: var(--cream); --hairline-hi: var(--forest); --hairline-edge: var(--forest); --hairline-mid: var(--gold); --hairline-lo: var(--gold); --hairline-stroke: 1.1; }
@@ -198,7 +210,7 @@ legend { margin-bottom: var(--space-xs); }
 .receipt-profile button { justify-self: start; }
 
 /* Wellness profile: folded until asked for */
-.profile { margin-top: var(--space-md); padding-top: var(--space-lg); border-top: 1px solid var(--gold); }
+.profile { margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--gold); }
 .profile-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); }
 .profile-head h3 { font-size: var(--text-title); line-height: 1.2; }
 .profile-head p { max-width: 28rem; margin-top: var(--space-2xs); }
@@ -210,11 +222,11 @@ legend { margin-bottom: var(--space-xs); }
 /* Philosophy */
 .beliefs { padding-block: var(--space-3xl); }
 .beliefs .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-2xl) var(--column); }
-.beliefs-photo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius-lg); }
+.beliefs-photo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); }
 .beliefs ul { align-self: center; }
 .beliefs li { display: grid; gap: var(--space-sm); padding-block: var(--space-xl); }
 .beliefs li + li { border-top: 1px solid var(--line); }
-.beliefs h2 { font-size: clamp(2rem, 3vw, 2.75rem); }
+.beliefs h2 { font-size: clamp(2.125rem, 3.4vw, 3.125rem); }
 
 /* Offices and events */
 .events { padding-block: var(--space-3xl); color: var(--cream); background: var(--forest); }
@@ -223,10 +235,11 @@ legend { margin-bottom: var(--space-xs); }
 .events-head { display: grid; gap: var(--space-lg); }
 .events-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
 .events-form fieldset { grid-column: 1 / -1; }
+.events-form .button { margin-top: var(--space-sm); }
 .events .chip span { border-color: var(--line-on-dark); }
 .events .chip input:hover + span { border-color: var(--cream); }
 .events .chip input:checked + span { background: var(--cream); border-color: var(--cream); color: var(--forest); }
-.events .field input { background: transparent; border-color: var(--line-on-dark); color-scheme: dark; }
+.events .field input { border-color: var(--line-on-dark); color-scheme: dark; }
 .events .field input:hover { border-color: var(--cream); }
 
 /* Reviews */
@@ -261,19 +274,22 @@ legend { margin-bottom: var(--space-xs); }
 
 /* Close */
 .close { padding-block: var(--space-3xl) var(--space-xl); color: var(--cream); background: var(--forest); }
-.close .wrap { display: grid; justify-items: start; gap: var(--space-xl); }
+.close .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; gap: var(--space-xl) var(--column); }
+.close .wrap > * { grid-column: 1; }
+.close .wrap > :is(dl, .close-foot) { grid-column: 1 / -1; }
+.close .wrap > .close-logo { grid-column: 2; grid-row: 1 / 3; width: clamp(8rem, 13vw, 12rem); }
 .close h2 { color: inherit; max-width: 13em; }
 .close dl { display: flex; flex-wrap: wrap; gap: var(--space-lg) var(--space-2xl); width: 100%; margin-top: var(--space-xl); padding-top: var(--space-xl); border-top: 1px solid var(--gold); }
 .close dt { color: var(--cream-soft); font-size: var(--text-sm); }
 .close dd a { display: inline-block; padding-block: var(--space-xs); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .close-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm) var(--space-2xl); width: 100%; }
-.close .fine { color: var(--cream-soft); max-width: 40rem; }
+.close .fine { color: var(--cream-soft); max-width: 48rem; }
 
 /* Order bar */
 .order-bar {
   position: fixed; z-index: 15; left: 50%; bottom: var(--space-lg); --bar-x: -50%; transform: translate(var(--bar-x), 0);
   display: flex; align-items: center; gap: var(--space-lg); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg);
-  border: 1px solid var(--gold); border-radius: var(--radius-lg); background: var(--cream); color: var(--forest); white-space: nowrap;
+  border: 1px solid var(--gold); border-radius: var(--radius); background: var(--cream); color: var(--forest); white-space: nowrap;
   transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
 }
 @starting-style { .order-bar:not([hidden]) { opacity: 0; transform: translate(var(--bar-x), 1rem); } }
@@ -317,9 +333,11 @@ legend { margin-bottom: var(--space-xs); }
   .shelf li { scroll-snap-align: start; }
 
   .order .wrap, .beliefs .wrap, .events .wrap, .reviews .wrap { grid-template-columns: minmax(0, 1fr); }
-  .receipt { position: static; padding: var(--space-lg); }
+  .receipt { position: relative; top: 0; padding: var(--space-lg); }
   .beliefs .wrap { gap: var(--space-md); }
   .beliefs li { padding-block: var(--space-lg); }
+  .close .wrap { grid-template-columns: minmax(0, 1fr); }
+  .close .wrap > .close-logo { grid-column: 1; grid-row: auto; width: 7.5rem; }
   .order-bar { left: var(--gutter); right: var(--gutter); bottom: var(--space-md); --bar-x: 0; justify-content: space-between; gap: var(--space-sm); padding-left: var(--space-md); }
   .order-bar > a:first-child span { display: none; }
   .order-bar .button { min-height: 3rem; padding-inline: var(--space-md); }

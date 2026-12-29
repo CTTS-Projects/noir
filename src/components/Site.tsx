@@ -531,6 +531,7 @@ function Close({ blends }: { blends: LiveBlend[] }) {
   return (
     <footer className="close" id="contact" data-section="close">
       <div className="wrap">
+        <Image className="close-logo" src="/brand/noir-light.webp" alt="" width={570} height={330} sizes="12rem" />
         <h2>Your next bottle is one message away</h2>
         <WhatsAppLink blends={blends} className="button cream" from="footer">Order on WhatsApp</WhatsAppLink>
         <dl>

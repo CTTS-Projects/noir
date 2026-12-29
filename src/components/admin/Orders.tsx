@@ -8,7 +8,7 @@ import { EmptyState } from "@astryxdesign/core/EmptyState";
 import { Heading } from "@astryxdesign/core/Heading";
 import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Selector } from "@astryxdesign/core/Selector";
-import { Table } from "@astryxdesign/core/Table";
+import { pixel, proportional, Table } from "@astryxdesign/core/Table";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Slow } from "@lucasmarkes/hairline/react";
 import { setOrderStatus } from "@/app/admin/actions";
@@ -72,9 +72,9 @@ export function OrdersPage({ orders }: { orders: OrderRow[] }) {
                   columns={[
                     { key: "ref", header: "Order ref", renderCell: (o: OrderRow) => <span className="ref">{o.ref}</span> },
                     { key: "at", header: "Started", renderCell: (o: OrderRow) => dayAndTime(o.at) },
-                    { key: "items", header: "Asked for", renderCell: asked },
+                    { key: "items", header: "Asked for", width: proportional(1.5), renderCell: asked },
                     { key: "bottles", header: "Bottles", align: "end", renderCell: (o: OrderRow) => number(o.bottles) },
-                    { key: "status", header: "Status", renderCell: (o: OrderRow) => status(o, 168) },
+                    { key: "status", header: "Status", width: pixel(192), renderCell: (o: OrderRow) => status(o, 168) },
                   ]}
                 />
               </div>

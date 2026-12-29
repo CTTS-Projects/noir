@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Alegreya_Sans, Marcellus } from "next/font/google";
+import { fonts } from "../fonts";
 import "./site.css";
-
-const display = Marcellus({ weight: "400", subsets: ["latin"], variable: "--face-display", display: "swap" });
-const text = Alegreya_Sans({ weight: ["400", "500", "700"], subsets: ["latin", "latin-ext"], variable: "--face-text", display: "swap" });
 
 const description =
   "Fresh juice blends from Nigeria, made with fruits, nuts, roots and botanicals. Pick your 250ml bottles and order on WhatsApp.";
@@ -23,7 +20,7 @@ const boot = `document.documentElement.classList.add("js")`;
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang="en" className={fonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
