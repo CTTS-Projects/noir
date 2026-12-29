@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import Image from "next/image";
 import { Basket } from "@lucasmarkes/hairline/react";
 import type { LiveBlend } from "@/lib/blends";
@@ -21,10 +21,8 @@ export function Site({ blends, reviews }: { blends: LiveBlend[]; reviews: Public
     <>
       <Nav blends={blends} />
       <main>
-        <div className="opening wrap" id="top">
-          <Hero blends={blends} />
-          <Blends blends={blends} />
-        </div>
+        <Hero blends={blends} />
+        <Shelf blends={blends} />
         <Order blends={blends} />
         <Philosophy blends={blends} />
         <Events />
@@ -93,7 +91,7 @@ function Nav({ blends }: { blends: LiveBlend[] }) {
 
 function Hero({ blends }: { blends: LiveBlend[] }) {
   return (
-    <section className="hero" data-section="hero">
+    <section className="hero wrap" id="top" data-section="hero">
       <h1>Naturally refreshed</h1>
       <div className="hero-copy">
         <p>Fresh juice blends from Nigeria, made with fruits, nuts, roots and botanicals.</p>
@@ -106,19 +104,19 @@ function Hero({ blends }: { blends: LiveBlend[] }) {
   );
 }
 
-/** Every blend, one under another. On wide screens the headline stays beside them. */
-function Blends({ blends }: { blends: LiveBlend[] }) {
+/** Every blend side by side. The photos share one backdrop, so neighbours join into a single picture. */
+function Shelf({ blends }: { blends: LiveBlend[] }) {
   return (
-    <section className="blends" id="blends" data-section="blends">
+    <section className="blends" id="blends" data-section="blends" style={{ "--count": blends.length } as CSSProperties}>
       <h2 className="sr-only">Our blends</h2>
-      <ul>
-        {blends.map((b, i) => <BlendRow key={b.slug} blend={b} first={i < 2} />)}
+      <ul className="shelf">
+        {blends.map((b, i) => <ShelfItem key={b.slug} blend={b} first={i < 2} share={100 / Math.max(4, blends.length)} />)}
       </ul>
     </section>
   );
 }
 
-function BlendRow({ blend, first }: { blend: LiveBlend; first: boolean }) {
+function ShelfItem({ blend, first, share }: { blend: LiveBlend; first: boolean; share: number }) {
   const qty = useOrder().quantities[blend.slug] ?? 0;
   const action = useRef<HTMLDivElement>(null);
   const pressed = useRef(false);
@@ -131,14 +129,14 @@ function BlendRow({ blend, first }: { blend: LiveBlend; first: boolean }) {
   return (
     <li>
       <Image
-        src={`/photos/${blend.slug}.webp`} alt={`A ${BOTTLE_SIZE} bottle of NOIR ${blend.name} juice with its fresh ingredients`}
-        width={1792} height={2400} quality={90} sizes="(max-width: 36rem) 42vw, 19rem" priority={first}
+        className="shelf-photo" src={`/shelf/${blend.slug}.webp`} alt={`A ${BOTTLE_SIZE} bottle of NOIR ${blend.name} juice`}
+        width={1264} height={2512} quality={90} sizes={`(max-width: 52rem) 62vw, (max-aspect-ratio: 9/10) 21rem, (min-width: 120rem) ${share * 1.2}rem, ${share}vw`} priority={first} loading={first ? undefined : "eager"}
       />
-      <div className="blend-copy">
+      <div className="shelf-copy">
         <h3>{blend.name.replace("& ", "&\u00a0")}</h3>
         <p>{blend.line}</p>
         <p className="size">{BOTTLE_SIZE}{blend.priceNgn ? <strong>{naira(blend.priceNgn)}</strong> : null}</p>
-        <div className="blend-action" ref={action} onClickCapture={() => (pressed.current = qty < 2)}>
+        <div className="shelf-action" ref={action} onClickCapture={() => (pressed.current = qty < 2)}>
           {added ? (
             <Stepper blend={blend} />
           ) : (

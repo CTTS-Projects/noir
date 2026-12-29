@@ -37,7 +37,7 @@ On either, also set `ADMIN_PASSWORD`, `SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL
 
 `assets/source` has the photos as supplied (about 896 x 1200). `assets/photos` has the same photos enlarged to twice the size, and the site is built from those. If you have larger originals, replace the files in `assets/photos` with them, keeping the same names and framing.
 
-The bottle stands in the same spot in every photo, so the list on the page lines up. Frame any new photo the same way.
+The bottle stands in the same spot in every photo. That is what lets the script join them into one line-up, so frame any new photo the same way.
 
 To add a blend: put its photo in `assets/photos`, add it to `scripts/build-assets.mjs` and `src/lib/blends.ts`, then run `node scripts/build-assets.mjs`.
 
