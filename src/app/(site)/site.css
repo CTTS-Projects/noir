@@ -1,4 +1,4 @@
-/* Hallmark v2.0.0 · genre: editorial · theme: custom · brand: NOIR Fresh Juices (supplied palette and label, 2026-12-28) · job: order on WhatsApp · idea: "every bottle stands on one shelf, and each one can be added to the order right where it stands" · vibe: "calm, exact, natural, grown-up" · paper #f5f1e6 · accent #193e2d · faces: Marcellus / Alegreya Sans · hero: tagline over the full line-up · nav: wordmark, four links, order · footer: one message, two phone numbers · posture: restrained */
+/* Hallmark v2.0.0 · genre: editorial · theme: custom · brand: NOIR Fresh Juices (supplied palette and label, 2026-12-28) · job: order on WhatsApp · idea: "the headline and order button stay put while the juices pass, one under another, each with its own add button" · vibe: "calm, exact, natural, grown-up" · paper #f5f1e6 · accent #193e2d · faces: Marcellus / Alegreya Sans · hero: tagline beside a vertical list of the juices · nav: wordmark, four links, order · footer: one message, two phone numbers · posture: restrained */
 
 /* The palette, as supplied: cream for the page, forest for buttons and headings, gold for fine accents, black for text. */
 :root {
@@ -34,7 +34,7 @@
   --text-lg: 1.375rem;
   --text-title: 1.625rem;
   --text-section: clamp(2.25rem, 3.9vw, 3.5rem);
-  --text-hero: clamp(3.25rem, 5.6vw, 5.75rem);
+  --text-hero: clamp(3.25rem, 6.2vw, 6.25rem);
 
   --radius: 0.375rem;
   --radius-lg: 0.625rem;
@@ -143,35 +143,22 @@ legend { margin-bottom: var(--space-xs); }
 .nav-order { justify-self: end; min-height: 2.75rem; padding-inline: var(--space-lg); }
 .nav-toggle { display: none; }
 
-/* Opening: the tagline, then straight to the bottles */
-.hero { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-lg) var(--space-2xl); padding-top: var(--space-2xl); }
+/* Opening: the tagline and order buttons hold still while the juices pass, one under another */
+.opening { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--column); }
+.hero { position: sticky; top: var(--nav-height); align-self: start; min-height: calc(100svh - var(--nav-height)); display: grid; align-content: center; gap: var(--space-xl); padding-block: var(--space-lg); }
 .hero h1 { font-size: var(--text-hero); line-height: 1; letter-spacing: -0.025em; }
 .hero-copy { display: grid; gap: var(--space-lg); max-width: 29rem; }
 .hero-copy > p { font-size: var(--text-lg); line-height: 1.4; text-wrap: pretty; }
 
-/* The line-up. Photos touch edge to edge; the wall and the table dissolve into the page. */
-.blends { position: relative; z-index: 0; container-type: inline-size; overflow-x: clip; margin-top: calc(var(--space-lg) * -1); padding-bottom: var(--space-3xl); }
-.blends::before, .blends::after, .shelf { --tile: calc(min(100cqw, 120rem) / max(var(--count), 4)); --photo: calc(var(--tile) * 2512 / 1264); --side: max(0px, (100cqw - var(--tile) * var(--count)) / 2); }
-.blends::before, .blends::after { content: ""; position: absolute; inset: 0 0 auto; pointer-events: none; }
-/* the empty wall carries on past the first and last bottle */
-.blends::before { z-index: -1; height: var(--photo); --strip: calc(var(--tile) * 188 / 1264); background: url("/shelf/wall.webp") calc(var(--side) - var(--strip) / 2) 0 / var(--strip) 100% repeat-x; }
-.blends::after {
-  z-index: 1; height: calc(var(--photo) + 1px);
-  background:
-    linear-gradient(var(--cream), transparent 22%, transparent 91%, var(--cream)),
-    linear-gradient(to right, var(--cream), transparent var(--side), transparent calc(100% - var(--side)), var(--cream));
-}
-.shelf { display: grid; grid-template-columns: repeat(var(--count), var(--tile)); grid-template-rows: auto auto auto 1fr auto; justify-content: center; }
-.shelf li { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; }
-.shelf-photo { width: calc(100% + 1px); max-width: none; height: var(--photo); }
-.shelf-copy { display: contents; }
-/* text starts where the bottle's side does */
-.shelf-copy > * { margin-inline: 8.7%; }
-.shelf h3 { font-size: clamp(1.125rem, var(--tile) * 0.0715, 1.625rem); line-height: 1.2; margin-top: var(--space-md); align-self: end; }
-.shelf p { margin-top: var(--space-xs); font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
-.shelf .size { display: flex; justify-content: space-between; align-items: baseline; align-self: end; margin-top: var(--space-md); color: var(--ink-soft); }
+.blends { padding-block: var(--space-xl) var(--space-3xl); }
+.blends ul { display: grid; gap: var(--space-xl); }
+.blends li { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); gap: var(--space-xl); align-items: center; }
+.blends img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius-lg); }
+.blends h3 { font-size: clamp(1.625rem, 2.3vw, 2.125rem); line-height: 1.15; }
+.blend-copy p { margin-top: var(--space-sm); line-height: 1.45; text-wrap: pretty; }
+.blend-copy .size { display: flex; gap: var(--space-md); align-items: baseline; color: var(--ink-soft); }
 .size strong { color: var(--black); font-weight: 700; }
-.shelf-action { display: grid; margin-top: var(--space-sm); }
+.blend-action { display: grid; max-width: 15rem; margin-top: var(--space-lg); }
 
 /* Order */
 .order { padding-block: var(--space-3xl); background: var(--cream-lift); border-block: 1px solid var(--line); }
@@ -278,18 +265,12 @@ legend { margin-bottom: var(--space-xs); }
 }
 @starting-style { .order-bar:not([hidden]) { opacity: 0; transform: translate(var(--bar-x), 1rem); } }
 
-@media (max-width: 79.99rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-xl); }
-  .hero h1 { font-size: max(var(--text-hero), 4.5rem); }
-  .hero-copy { grid-template-columns: minmax(0, 1fr) auto; align-items: center; max-width: none; }
-}
-
 @media (max-width: 68rem) {
   .nav nav { gap: var(--space-lg); }
   .profile-head { display: grid; justify-items: start; }
 }
 
-/* Phones and upright tablets: the line-up swipes */
+/* Phones and upright tablets: one column */
 @media (max-width: 52rem), (max-aspect-ratio: 9/10) {
   :root { --nav-height: 4.25rem; --text-lg: 1.25rem; --text-hero: clamp(3rem, 14.6vw, 6.5rem); }
 
@@ -305,16 +286,10 @@ legend { margin-bottom: var(--space-xs); }
   .nav nav a + a { border-top: 1px solid var(--line); }
   .nav[data-open] nav { visibility: visible; opacity: 1; transition: opacity 0.2s var(--ease); }
 
-  .hero h1 { font-size: var(--text-hero); }
-  .hero-copy { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
+  .opening { grid-template-columns: minmax(0, 1fr); }
+  .hero { position: static; min-height: 0; padding-block: var(--space-xl) 0; gap: var(--space-lg); }
+  .hero-copy { max-width: 36rem; }
   .hero-copy .button { flex: 1 1 auto; }
-
-  .blends { margin-top: 0; }
-  .blends::before, .blends::after, .shelf { --tile: clamp(13.5rem, 62cqw, 21rem); }
-  .shelf { justify-content: safe center; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: var(--space-2xs); }
-  .shelf h3 { font-size: 1.5rem; }
-  .shelf::-webkit-scrollbar { display: none; }
-  .shelf li { scroll-snap-align: start; }
 
   .order .wrap, .beliefs .wrap, .events .wrap, .reviews .wrap { grid-template-columns: minmax(0, 1fr); }
   .receipt { position: static; padding: var(--space-lg); }
@@ -323,6 +298,15 @@ legend { margin-bottom: var(--space-xs); }
   .order-bar { left: var(--gutter); right: var(--gutter); bottom: var(--space-md); --bar-x: 0; justify-content: space-between; gap: var(--space-sm); padding-left: var(--space-md); }
   .order-bar > a:first-child span { display: none; }
   .order-bar .button { min-height: 3rem; padding-inline: var(--space-md); }
+}
+
+@media (max-width: 36rem) {
+  .blends ul { gap: var(--space-lg); }
+  .blends li { grid-template-columns: 42% minmax(0, 1fr); gap: var(--space-md); }
+  .blends img { aspect-ratio: 3 / 5; }
+  .blends h3 { font-size: 1.5rem; }
+  .blend-copy p { margin-top: var(--space-xs); font-size: 1.0625rem; }
+  .blend-action { margin-top: var(--space-md); }
 }
 
 @media (max-width: 26rem) {
