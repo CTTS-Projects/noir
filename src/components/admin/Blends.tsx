@@ -25,7 +25,7 @@ export function BlendsPage({ blends }: { blends: Row[] }) {
         <ul className="blend-rows">
           {blends.map((b) => (
             <li key={b.slug} data-off={!b.available || undefined}>
-              <Image src={`/photos/${b.slug}.webp`} alt="" width={96} height={120} />
+              <Image src={`/bottles/${b.slug}.webp`} alt="" width={116} height={120} />
               <div>
                 <h2>{b.name}</h2>
                 <p className="note">{b.line}</p>

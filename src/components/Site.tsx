@@ -10,6 +10,7 @@ import { clearProfile, setProfile, setQuantity, startFresh, update, useOrder } f
 import { recordOrder, track } from "@/lib/track";
 import { eventMessage, link, newRef, profileLines } from "@/lib/whatsapp";
 import type { PublicReview } from "@/server/catalogue";
+import { Farm } from "./farm/Farm";
 import { naira, plural, Stepper, WhatsAppIcon, WhatsAppLink } from "./controls";
 
 const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
@@ -25,6 +26,7 @@ export function Site({ blends, reviews }: { blends: LiveBlend[]; reviews: Public
         <Shelf blends={blends} />
         <Order blends={blends} />
         <Philosophy blends={blends} />
+        <Farm />
         <Events />
         <Reviews blends={blends} reviews={reviews} />
       </main>
@@ -94,7 +96,7 @@ function Hero({ blends }: { blends: LiveBlend[] }) {
     <section className="hero wrap" id="top" data-section="hero">
       <h1>Naturally refreshed</h1>
       <div className="hero-copy">
-        <p>Fresh juice blends from Nigeria, made with fruits, nuts, roots and botanicals.</p>
+        <p>Fresh juice blends from the farm, made with fruits, nuts, roots and botanicals. 100% organic 🍍</p>
         <div className="actions">
           <WhatsAppLink blends={blends} from="hero">Order on WhatsApp</WhatsAppLink>
           <a className="button quiet" href="#events">Order for an event</a>
@@ -104,13 +106,13 @@ function Hero({ blends }: { blends: LiveBlend[] }) {
   );
 }
 
-/** Every blend side by side. The photos share one backdrop, so neighbours join into a single picture. */
+/** Every blend side by side. The bottles are cut out, so the fruit of one can overlap the next. */
 function Shelf({ blends }: { blends: LiveBlend[] }) {
   return (
     <section className="blends" id="blends" data-section="blends" style={{ "--count": blends.length } as CSSProperties}>
       <h2 className="sr-only">Our blends</h2>
       <ul className="shelf">
-        {blends.map((b, i) => <ShelfItem key={b.slug} blend={b} first={i < 2} share={100 / Math.max(4, blends.length)} />)}
+        {blends.map((b, i) => <ShelfItem key={b.slug} blend={b} first={i < 2} share={123 / Math.max(4, blends.length)} />)}
       </ul>
     </section>
   );
@@ -129,8 +131,8 @@ function ShelfItem({ blend, first, share }: { blend: LiveBlend; first: boolean; 
   return (
     <li>
       <Image
-        className="shelf-photo" src={`/shelf/${blend.slug}.webp`} alt={`A ${BOTTLE_SIZE} bottle of NOIR ${blend.name} juice`}
-        width={1264} height={2512} quality={90} sizes={`(max-width: 52rem) 62vw, (max-aspect-ratio: 9/10) 21rem, (min-width: 120rem) ${share * 1.2}rem, ${share}vw`} priority={first} loading={first ? undefined : "eager"}
+        className="shelf-photo" src={`/bottles/${blend.slug}.webp`} alt={`A ${BOTTLE_SIZE} bottle of NOIR ${blend.name} juice`}
+        width={864} height={896} quality={90} sizes={`(max-width: 52rem) 77vw, (max-aspect-ratio: 9/10) 26rem, (max-width: 75rem) 41vw, (min-width: 120rem) ${share * 1.2}rem, ${share}vw`} priority={first} loading={first ? undefined : "eager"}
       />
       <div className="shelf-copy">
         <h3>{blend.name.replace("& ", "&\u00a0")}</h3>
@@ -169,7 +171,7 @@ function Order({ blends }: { blends: LiveBlend[] }) {
       <div className="wrap">
         <div className="order-details" data-rise>
           <h2>Your order</h2>
-          <p className="lead">Send it on WhatsApp. We confirm the price and delivery in the chat.</p>
+          <p className="lead">Send it on WhatsApp. We confirm {blends.every((b) => b.priceNgn) ? "" : "the price and "}delivery in the chat.</p>
           <div className="fields">
             <label className="field">
               <span>Your name</span>
@@ -199,7 +201,7 @@ function Order({ blends }: { blends: LiveBlend[] }) {
               <ul>
                 {picked.map((b) => (
                   <li key={b.slug}>
-                    <Image src={`/photos/${b.slug}.webp`} alt="" width={1792} height={2400} quality={90} sizes="5rem" />
+                    <Image src={`/bottles/${b.slug}.webp`} alt="" width={864} height={896} quality={90} sizes="6rem" />
                     <h3>{b.name}</h3>
                     {b.priceNgn ? <p>{naira(b.qty * b.priceNgn)}</p> : null}
                     <Stepper blend={b} />
@@ -334,8 +336,8 @@ function Philosophy({ blends }: { blends: LiveBlend[] }) {
     <section className="beliefs" id="philosophy" data-section="make" aria-label="Our philosophy">
       <div className="wrap">
         <Image
-          className="beliefs-photo" src={`/photos/${blend.slug}.webp`} alt={`NOIR ${blend.name} juice with its fresh ingredients`}
-          width={1792} height={2400} quality={90} sizes="(max-width: 52rem) 100vw, 40rem" data-rise
+          className="beliefs-photo" src={`/bottles/${blend.slug}.webp`} alt={`NOIR ${blend.name} juice with its fresh ingredients`}
+          width={864} height={896} quality={90} sizes="(max-width: 52rem) 100vw, 40rem" data-rise
         />
         <ul data-rise>
           {BELIEFS.map(([title, body]) => (
@@ -535,7 +537,7 @@ function Close({ blends }: { blends: LiveBlend[] }) {
         <h2>Your next bottle is one message away</h2>
         <WhatsAppLink blends={blends} className="button cream" from="footer">Order on WhatsApp</WhatsAppLink>
         <dl>
-          <div><dt>Call</dt><dd><a href="tel:+2348147571871">0814 757 1871</a></dd><dd><a href="tel:+2349162379953">0916 237 9953</a></dd></div>
+          <div><dt>Call</dt><dd><a href="tel:+2349162379953">0916 237 9953</a></dd></div>
           <div><dt>Based in</dt><dd>Nigeria</dd></div>
           <div><dt>We stand for</dt><dd>Nature, nourishment, wellness</dd></div>
         </dl>

@@ -155,28 +155,22 @@ legend { margin-bottom: var(--space-xs); }
 .hero-copy { display: grid; gap: var(--space-lg); max-width: 29rem; }
 .hero-copy > p { font-size: var(--text-lg); line-height: 1.4; text-wrap: pretty; }
 
-/* The line-up. Photos touch edge to edge; the wall and the table dissolve into the page. */
-.blends { position: relative; z-index: 0; container-type: inline-size; overflow-x: clip; margin-top: calc(var(--space-lg) * -1); padding-bottom: var(--space-3xl); }
-.blends::before, .blends::after, .shelf { --tile: calc(min(100cqw, 120rem) / max(var(--count), 4)); --photo: calc(var(--tile) * 2512 / 1264); --side: max(0px, (100cqw - var(--tile) * var(--count)) / 2); }
-.blends::before, .blends::after { content: ""; position: absolute; inset: 0 0 auto; pointer-events: none; }
-/* the empty wall carries on past the first and last bottle */
-.blends::before { z-index: -1; height: var(--photo); --strip: calc(var(--tile) * 188 / 1264); background: url("/shelf/wall.webp") calc(var(--side) - var(--strip) / 2) 0 / var(--strip) 100% repeat-x; }
-.blends::after {
-  z-index: 1; height: calc(var(--photo) + 1px);
-  background:
-    linear-gradient(var(--cream), transparent 22%, transparent 91%, var(--cream)),
-    linear-gradient(to right, var(--cream), transparent var(--side), transparent calc(100% - var(--side)), var(--cream));
+/* The line-up. Each cut-out is wider than its column, so the fruit of one bottle meets the fruit of the next. */
+.blends { container-type: inline-size; overflow-x: clip; margin-top: var(--space-xl); padding-bottom: var(--space-3xl); }
+.shelf {
+  --across: max(var(--count), 4); --side: calc(var(--gutter) - var(--space-sm)); --tile: calc((min(100cqw, 120rem) - var(--side) * 2) / var(--across));
+  display: grid; grid-template-columns: repeat(var(--count), var(--tile)); grid-template-rows: auto auto auto 1fr auto; justify-content: center;
 }
-.shelf { display: grid; grid-template-columns: repeat(var(--count), var(--tile)); grid-template-rows: auto auto auto 1fr auto; justify-content: center; }
 .shelf li { display: grid; grid-template-rows: subgrid; grid-row: span 5; min-width: 0; }
-.shelf-photo { width: calc(100% + 1px); max-width: none; height: var(--photo); }
+.shelf-photo { position: relative; width: 123.4%; max-width: none; margin-left: -11.7%; }
+/* every other bottle stands in front, which also hides where the beetroot photo runs out at its sides */
+.shelf li:nth-child(odd) .shelf-photo { z-index: 1; }
 .shelf-copy { display: contents; }
-/* text starts where the bottle's side does */
-.shelf-copy > * { margin-inline: 8.7%; }
+.shelf-copy > * { margin-inline: var(--space-sm); }
 .shelf h3 { font-size: clamp(1.125rem, var(--tile) * 0.0715, 1.625rem); line-height: 1.2; margin-top: var(--space-md); align-self: end; }
 .shelf p { margin-top: var(--space-xs); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
 .shelf .size { display: flex; justify-content: space-between; align-items: baseline; align-self: end; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--line); color: var(--ink-soft); }
-.size strong { color: var(--black); font-weight: 600; }
+.size strong { color: var(--black); font-size: var(--text-lg); font-weight: 600; }
 .shelf-action { display: grid; margin-top: var(--space-md); }
 /* five solid blocks in a row would shout over the bottles: these fill in when pointed at */
 .shelf .button { background: transparent; color: var(--forest); }
@@ -222,11 +216,39 @@ legend { margin-bottom: var(--space-xs); }
 /* Philosophy */
 .beliefs { padding-block: var(--space-3xl); }
 .beliefs .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-2xl) var(--column); }
-.beliefs-photo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); }
+/* the cut-out on a deeper cream, with air above the cap; the panel trims the sides, where the photo runs out */
+.beliefs-photo { width: 100%; aspect-ratio: 5 / 6; padding-top: 13%; object-fit: cover; object-position: 50% 100%; border-radius: var(--radius); background: color-mix(in oklab, var(--gold) 20%, var(--cream)); }
 .beliefs ul { align-self: center; }
 .beliefs li { display: grid; gap: var(--space-sm); padding-block: var(--space-xl); }
 .beliefs li + li { border-top: 1px solid var(--line); }
 .beliefs h2 { font-size: clamp(2.125rem, 3.4vw, 3.125rem); }
+
+/* The farm. Everything inside the stage is measured in the painting's own units: 2400 wide, 1200 high. */
+.farm-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-lg) var(--space-2xl); }
+.farm-head > div { display: grid; justify-items: start; gap: var(--space-lg); max-width: 29rem; }
+.farm-scene {
+  position: relative; container-type: inline-size; overflow: clip; height: clamp(34rem, 50vw, 54rem);
+  -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%);
+}
+.farm-scene::after { content: ""; position: absolute; inset: auto 0 0; height: 9%; background: linear-gradient(transparent, var(--forest) 92%); }
+/* narrow screens see part of the painting: the pickers and the press */
+.farm-stage { --u: max(100cqw / 2400, 34rem / 1200); position: absolute; bottom: 0; left: calc((100cqw - var(--u) * 2400) * 0.77); width: calc(var(--u) * 2400); height: calc(var(--u) * 1200); }
+.farm-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+/* the people in 3D, drawn over the painting; until they are ready there is a still picture of them */
+.farm-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.farm-scene[data-3d] :is(.farm-crew, .farm-driver) { visibility: hidden; }
+/* the box starts at the rear axle, on the road */
+.farm-tractor { position: absolute; top: calc(var(--u) * 722); left: 0; transform: translateX(calc(var(--u) * 640)); animation: farm-drive 75s linear -22.5s infinite paused; }
+.farm-tractor img { position: absolute; max-width: none; height: auto; left: calc(var(--u) * var(--x)); top: calc(var(--u) * var(--y)); width: calc(var(--u) * var(--w)); }
+.farm-tractor img:nth-child(1) { --x: -470; --y: -210; --w: 370; }
+.farm-tractor img:nth-child(2) { --x: -95; --y: -250; --w: 320; }
+.farm-tractor .wheel-rear { --x: -80; --y: -152; --w: 160; animation: farm-roll 8.4s linear infinite paused; }
+.farm-tractor .wheel-front { --x: 136; --y: -93; --w: 98; animation: farm-roll 5.1s linear infinite paused; }
+.farm-tractor .wheel-trailer { --x: -379; --y: -93; --w: 98; animation: farm-roll 5.1s linear infinite paused; }
+.farm-tractor .farm-driver { --x: -80; --y: -232; --w: 200; }
+.farm-scene[data-live] :is(.farm-tractor, .farm-tractor img) { animation-play-state: running; }
+@keyframes farm-drive { from { transform: translateX(calc(var(--u) * -260)); } to { transform: translateX(calc(var(--u) * 2900)); } }
+@keyframes farm-roll { to { transform: rotate(1turn); } }
 
 /* Offices and events */
 .events { padding-block: var(--space-3xl); color: var(--cream); background: var(--forest); }
@@ -298,11 +320,18 @@ legend { margin-bottom: var(--space-xs); }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-xl); }
   .hero h1 { font-size: max(var(--text-hero), 4.5rem); }
   .hero-copy { grid-template-columns: minmax(0, 1fr) auto; align-items: center; max-width: none; }
+  .farm-head { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 68rem) {
   .nav nav { gap: var(--space-lg); }
   .profile-head { display: grid; justify-items: start; }
+}
+
+/* Too narrow for six in a row: two rows of three */
+@media (max-width: 75rem) {
+  .shelf { --across: 3; grid-template-columns: repeat(3, var(--tile)); }
+  .shelf li:nth-child(n + 4) { margin-top: var(--space-2xl); }
 }
 
 /* Phones and upright tablets: the line-up swipes */
@@ -325,12 +354,13 @@ legend { margin-bottom: var(--space-xs); }
   .hero-copy { grid-template-columns: minmax(0, 1fr); max-width: 36rem; }
   .hero-copy .button { flex: 1 1 auto; }
 
-  .blends { margin-top: 0; }
-  .blends::before, .blends::after, .shelf { --tile: clamp(13.5rem, 62cqw, 21rem); }
-  .shelf { justify-content: safe center; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: var(--space-2xs); }
+  .blends { margin-top: var(--space-lg); }
+  .shelf { --tile: clamp(13.5rem, 62cqw, 21rem); grid-template-columns: repeat(var(--count), var(--tile)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); justify-content: safe center; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding-bottom: var(--space-2xs); }
   .shelf h3 { font-size: 1.5rem; }
+  .shelf-copy > * { margin-inline: 0 var(--space-lg); }
   .shelf::-webkit-scrollbar { display: none; }
   .shelf li { scroll-snap-align: start; }
+  .shelf li:nth-child(n + 4) { margin-top: 0; }
 
   .order .wrap, .beliefs .wrap, .events .wrap, .reviews .wrap { grid-template-columns: minmax(0, 1fr); }
   .receipt { position: relative; top: 0; padding: var(--space-lg); }
@@ -353,4 +383,5 @@ legend { margin-bottom: var(--space-xs); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  .farm-stage * { animation: none !important; }
 }

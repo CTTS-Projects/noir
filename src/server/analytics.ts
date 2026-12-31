@@ -17,6 +17,7 @@ const SECTIONS: [string, string][] = [
   ["order", "Your order"],
   ["profile", "Wellness profile"],
   ["make", "Philosophy"],
+  ["farm", "The farm"],
   ["events", "Offices and events"],
   ["reviews", "Reviews"],
   ["close", "Contact"],

@@ -7,6 +7,9 @@ export type Blend = {
   availableByDefault: boolean;
 };
 
+/** The price of one bottle, in naira, until the admin page says otherwise. */
+export const DEFAULT_PRICE_NGN = 3000;
+
 export type LiveBlend = Blend & { priceNgn: number | null };
 
 export const BLENDS: Blend[] = [
@@ -26,9 +29,9 @@ export const BLENDS: Blend[] = [
   },
   {
     slug: "turmeric-ginger",
-    name: "Turmeric & Ginger",
-    line: "A bold botanical blend featuring turmeric and ginger.",
-    contains: ["turmeric", "ginger"],
+    name: "Turmeric & Ginger with Garlic",
+    line: "A bold botanical blend featuring turmeric, ginger and garlic.",
+    contains: ["turmeric", "ginger", "garlic"],
     availableByDefault: true,
   },
   {
@@ -41,18 +44,16 @@ export const BLENDS: Blend[] = [
   {
     slug: "tiger-nut",
     name: "Tiger Nut",
-    line: "A naturally creamy, refreshing tiger nut drink.",
-    contains: ["tiger nuts"],
+    line: "A naturally creamy, refreshing drink of tiger nuts and dates.",
+    contains: ["tiger nuts", "dates"],
     availableByDefault: true,
   },
   {
-    // Photographed and labelled, but not in the brief's list of current blends.
-    // Switch it on from the admin page when it goes on sale.
     slug: "bitterleaf-scent-leaf",
     name: "Bitterleaf & Scent Leaf",
     line: "A green botanical blend of bitterleaf and scent leaf.",
     contains: ["bitterleaf", "scent leaf"],
-    availableByDefault: false,
+    availableByDefault: true,
   },
 ];
 

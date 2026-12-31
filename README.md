@@ -31,15 +31,24 @@ On either, also set `ADMIN_PASSWORD`, `SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL
 | Page text | `src/components/Site.tsx` |
 | Site colours, type and spacing | the top of `src/app/(site)/site.css` |
 | Admin colours | `src/theme/noir.ts`, then `npm run theme` |
-| Product photos | `assets/photos`, then `node scripts/build-assets.mjs` |
+| Bottles in the line-up | `assets/bottles`, then `node scripts/build-assets.mjs` |
+| Starting price for every blend | `DEFAULT_PRICE_NGN` in `src/lib/blends.ts` |
 
 ## Photos
 
-`assets/source` has the photos as supplied (about 896 x 1200). `assets/photos` has the same photos enlarged to twice the size, and the site is built from those. If you have larger originals, replace the files in `assets/photos` with them, keeping the same names and framing.
+`assets/bottles` has the current bottles as supplied (864 x 1152, on white). The script turns the white into transparency and saves the cut-outs in `public/bottles`. They are used everywhere on the site and in the admin.
 
-The bottle stands in the same spot in every photo. That is what lets the script join them into one line-up, so frame any new photo the same way.
+The bottle stands in the same spot in every photo. That is what keeps the line-up level, so frame any new photo the same way, on the same white background.
 
-To add a blend: put its photo in `assets/photos`, add it to `scripts/build-assets.mjs` and `src/lib/blends.ts`, then run `node scripts/build-assets.mjs`.
+`assets/photos` has the earlier photos, on a table. The site no longer shows them. `assets/source` has the same photos at their original size, and the logo is taken from there.
+
+The farm is a painting made for this site, so there are no photo rights to look after. `assets/farm/scene.js` draws it on a canvas in a browser, and its layers are in `public/farm`. The tractor is a separate layer, moved by `site.css`.
+
+The people on the farm, and the fruit they handle, are 3D. `node scripts/build-people.mjs` models them and saves `public/farm/people.bin`; `src/components/farm/people.ts` dresses, places and moves them. They load only when a visitor gets near the farm. `crew.webp` and `driver.webp` are a still of the same people, shown until then, and to visitors who asked for less motion or less data or whose device cannot show 3D. If you change the people, the stills need to be made again to match.
+
+To add a blend: put its photo in `assets/bottles`, named like its `slug` in `src/lib/blends.ts`, add it to that file, then run `node scripts/build-assets.mjs`.
+
+The site keeps images in the browser for a week. If you replace a photo under the same name, returning visitors can see the old one until then.
 
 The earlier 3D version of the site is kept in `archive/3d-version.zip`.
 
