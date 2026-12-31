@@ -3,7 +3,7 @@ import { fonts } from "../fonts";
 import "./site.css";
 
 const description =
-  "Fresh juice blends from Nigeria, made with fruits, nuts, roots and botanicals. Pick your 250ml bottles and order on WhatsApp.";
+  "Fresh juice blends from the farm, made with fruits, nuts, roots and botanicals. 100% organic 🍍 Pick your 250ml bottles and order on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
